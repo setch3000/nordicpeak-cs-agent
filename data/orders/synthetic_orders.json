@@ -1,0 +1,194 @@
+[
+  {
+    "order_id": "NP-2026-1001",
+    "customer_id": "CUST-SYN-001",
+    "customer_alias": "Alex Lindholm",
+    "customer_tier": "Standard",
+    "status": "delivered",
+    "order_date": "2026-12-20",
+    "delivery_date": "2026-12-26",
+    "days_since_delivery": 5,
+    "total_amount": 39.99,
+    "refunded_amount": 0.0,
+    "currency": "USD",
+    "final_sale": false,
+    "carrier": "NordicParcel Ground",
+    "tracking_number": "NPG-88201001",
+    "items": [
+      {
+        "sku": "NP-GLOVE-CL",
+        "name": "Merino 200 Liner Gloves",
+        "quantity": 1,
+        "unit_price": 39.99
+      }
+    ]
+  },
+  {
+    "order_id": "NP-2026-1002",
+    "customer_id": "CUST-SYN-002",
+    "customer_alias": "Jordan Solberg",
+    "customer_tier": "Alpine Club",
+    "status": "delivered",
+    "order_date": "2026-12-14",
+    "delivery_date": "2026-12-21",
+    "days_since_delivery": 10,
+    "total_amount": 189.50,
+    "refunded_amount": 0.0,
+    "currency": "USD",
+    "final_sale": false,
+    "carrier": "NordicParcel Express",
+    "tracking_number": "NPE-88201002",
+    "items": [
+      {
+        "sku": "NP-PACK-65L",
+        "name": "Fjord 65L Expedition Pack",
+        "quantity": 1,
+        "unit_price": 189.50
+      }
+    ]
+  },
+  {
+    "order_id": "NP-2026-1003",
+    "customer_id": "CUST-SYN-003",
+    "customer_alias": "Morgan Bergstrom",
+    "customer_tier": "Alpine Club",
+    "status": "delivered",
+    "order_date": "2026-12-22",
+    "delivery_date": "2026-12-27",
+    "days_since_delivery": 4,
+    "total_amount": 649.00,
+    "refunded_amount": 0.0,
+    "currency": "USD",
+    "final_sale": false,
+    "carrier": "NordicParcel Express",
+    "tracking_number": "NPE-88201003",
+    "items": [
+      {
+        "sku": "NP-TENT-4P",
+        "name": "Glacier Dome 4P Expedition Tent",
+        "quantity": 1,
+        "unit_price": 649.00
+      }
+    ]
+  },
+  {
+    "order_id": "NP-2026-1004",
+    "customer_id": "CUST-SYN-004",
+    "customer_alias": "Casey Halvorsen",
+    "customer_tier": "Standard",
+    "status": "processing",
+    "order_date": "2026-12-30",
+    "delivery_date": null,
+    "days_since_delivery": null,
+    "total_amount": 129.00,
+    "refunded_amount": 0.0,
+    "currency": "USD",
+    "final_sale": false,
+    "carrier": "Pending Carrier Assignment",
+    "tracking_number": null,
+    "items": [
+      {
+        "sku": "NP-POLES-CF",
+        "name": "Carbon Pro Trekking Poles",
+        "quantity": 1,
+        "unit_price": 129.00
+      }
+    ]
+  },
+  {
+    "order_id": "NP-2026-1005",
+    "customer_id": "CUST-SYN-005",
+    "customer_alias": "Taylor Engstrom",
+    "customer_tier": "Alpine Club",
+    "status": "shipped",
+    "order_date": "2026-12-27",
+    "delivery_date": null,
+    "days_since_delivery": null,
+    "total_amount": 249.00,
+    "refunded_amount": 0.0,
+    "currency": "USD",
+    "final_sale": false,
+    "carrier": "NordicParcel Express",
+    "tracking_number": "NPE-88201005",
+    "items": [
+      {
+        "sku": "NP-PARKA-PRO",
+        "name": "Frostline 850-Fill Down Parka",
+        "quantity": 1,
+        "unit_price": 249.00
+      }
+    ]
+  },
+  {
+    "order_id": "NP-2026-1006",
+    "customer_id": "CUST-SYN-006",
+    "customer_alias": "Riley Dahl",
+    "customer_tier": "Standard",
+    "status": "delivered",
+    "order_date": "2026-10-20",
+    "delivery_date": "2026-10-27",
+    "days_since_delivery": 65,
+    "total_amount": 84.00,
+    "refunded_amount": 0.0,
+    "currency": "USD",
+    "final_sale": false,
+    "carrier": "NordicParcel Ground",
+    "tracking_number": "NPG-88201006",
+    "items": [
+      {
+        "sku": "NP-STOVE-TI",
+        "name": "Ultralight Titanium Stove",
+        "quantity": 1,
+        "unit_price": 84.00
+      }
+    ]
+  },
+  {
+    "order_id": "NP-2026-1007",
+    "customer_id": "CUST-SYN-007",
+    "customer_alias": "Sam Nystrom",
+    "customer_tier": "Standard",
+    "status": "delivered",
+    "order_date": "2026-12-21",
+    "delivery_date": "2026-12-25",
+    "days_since_delivery": 6,
+    "total_amount": 45.00,
+    "refunded_amount": 0.0,
+    "currency": "USD",
+    "final_sale": true,
+    "carrier": "NordicParcel Ground",
+    "tracking_number": "NPG-88201007",
+    "items": [
+      {
+        "sku": "NP-FLASK-1L",
+        "name": "Insulated Summit Flask 1L (Clearance Final Sale)",
+        "quantity": 1,
+        "unit_price": 45.00
+      }
+    ]
+  },
+  {
+    "order_id": "NP-2026-1008",
+    "customer_id": "CUST-SYN-008",
+    "customer_alias": "Drew Holm",
+    "customer_tier": "Standard",
+    "status": "refunded",
+    "order_date": "2026-12-01",
+    "delivery_date": "2026-12-06",
+    "days_since_delivery": 25,
+    "total_amount": 159.00,
+    "refunded_amount": 159.00,
+    "currency": "USD",
+    "final_sale": false,
+    "carrier": "NordicParcel Ground",
+    "tracking_number": "NPG-88201008",
+    "items": [
+      {
+        "sku": "NP-BOOT-GTX",
+        "name": "Ridge Waterproof Trail Boots",
+        "quantity": 1,
+        "unit_price": 159.00
+      }
+    ]
+  }
+]

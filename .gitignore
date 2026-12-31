@@ -221,3 +221,38 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- NordicPeak CS Agent: Strict External-Safe Exclusions ---
+.env
+.env.*
+!.env.example
+uv.lock
+
+# Local SQLite databases and runtime state
+.data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+.adk/
+
+# GCP / Cloud credentials & key material
+*credentials*.json
+*service-account*.json
+*service_account*.json
+*-key.json
+adc.json
+application_default_credentials.json
+
+# Terraform local state and variable secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

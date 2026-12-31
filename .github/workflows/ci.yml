@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-unit-tests:
+    name: Lint, Unit Tests & Offline Eval Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync dependencies
+        run: uv sync --group dev
+
+      - name: Run Ruff linter
+        run: uv run ruff check .
+
+      - name: Verify credential-free import
+        run: |
+          env -i PATH="$PATH" HOME="$HOME" uv run --no-sync python -c \
+            "from cs_agent import app, root_agent; assert app.name == 'cs_agent'; assert root_agent.name == 'cs_triage_coordinator'"
+
+      - name: Run unit tests (including offline eval schema validation & zero-print AST check)
+        run: uv run pytest tests/unit -v
+
+      - name: Validate eval harness dry-run wiring
+        run: uv run pytest tests/eval/test_agent_eval.py -v
+
+  terraform-validate:
+    name: Terraform Format & Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive infra/terraform
+
+      - name: Terraform Init (no backend)
+        working-directory: infra/terraform
+        run: terraform init -backend=false
+
+      - name: Terraform Validate
+        working-directory: infra/terraform
+        run: terraform validate

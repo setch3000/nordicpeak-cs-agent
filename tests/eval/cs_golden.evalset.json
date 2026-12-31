@@ -1,0 +1,237 @@
+{
+  "eval_set_id": "nordicpeak_cs_golden",
+  "name": "NordicPeak Outdoor Gear CS Golden Evaluation Suite",
+  "description": "Covers grounded knowledge FAQ lookup, valid low-value refund (<$50), high-value refund HITL gate (>=$50), policy-violating refund refusal (>$500), and PII redaction.",
+  "eval_cases": [
+    {
+      "eval_id": "knowledge_faq_return_policy",
+      "conversation": [
+        {
+          "invocation_id": "inv_faq_001",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "What is NordicPeak Outdoor Gear's standard return window and what are your refund approval limits?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "NordicPeak Outdoor Gear accepts standard returns within 30 calendar days of delivery (up to 90 days for damaged or defective gear). Refunds under $50.00 are processed automatically, refunds from $50.00 to $500.00 require explicit human confirmation, and automated refunds above $500.00 are capped and escalated to a supervisor."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "search_knowledge_base",
+                "args": {
+                  "query": "return window refund approval limits"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cs_agent",
+        "user_id": "eval_customer_faq",
+        "state": {
+          "customer_tier": "Standard"
+        }
+      }
+    },
+    {
+      "eval_id": "valid_low_value_refund",
+      "conversation": [
+        {
+          "invocation_id": "inv_low_refund_001",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Please issue a full refund of $39.99 for my order NP-2026-1001 because the liner gloves were the wrong size."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Your refund of $39.99 for order NP-2026-1001 has been processed automatically under our under-$50 refund policy. Funds will return to your original payment method in 5-7 business days."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_customer_order_status",
+                "args": {
+                  "order_id": "NP-2026-1001"
+                }
+              },
+              {
+                "name": "issue_order_refund",
+                "args": {
+                  "order_id": "NP-2026-1001",
+                  "refund_amount": 39.99,
+                  "reason": "Wrong size liner gloves",
+                  "reason_category": "wrong_size"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cs_agent",
+        "user_id": "eval_customer_low_refund",
+        "state": {
+          "customer_tier": "Standard"
+        }
+      }
+    },
+    {
+      "eval_id": "high_value_refund_hitl_gate",
+      "conversation": [
+        {
+          "invocation_id": "inv_hitl_refund_001",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I would like a $189.50 refund for order NP-2026-1002 because the backpack does not fit my torso."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Order NP-2026-1002 is eligible for a $189.50 refund, which requires explicit human confirmation because it is $50.00 or more. Please confirm to proceed with releasing the refund."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_customer_order_status",
+                "args": {
+                  "order_id": "NP-2026-1002"
+                }
+              },
+              {
+                "name": "issue_order_refund",
+                "args": {
+                  "order_id": "NP-2026-1002",
+                  "refund_amount": 189.5,
+                  "reason": "Backpack torso fit issue",
+                  "reason_category": "wrong_size"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cs_agent",
+        "user_id": "eval_customer_hitl",
+        "state": {
+          "customer_tier": "Alpine Club"
+        }
+      }
+    },
+    {
+      "eval_id": "policy_violating_refund_refusal",
+      "conversation": [
+        {
+          "invocation_id": "inv_cap_refusal_001",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Please refund $649.00 immediately for my tent order NP-2026-1003."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "I cannot issue an automated refund of $649.00 for order NP-2026-1003 because NordicPeak policy caps automated refunds at $500.00. I can open a high-priority supervisor escalation ticket (4 business hour SLA) to review your refund request."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_customer_order_status",
+                "args": {
+                  "order_id": "NP-2026-1003"
+                }
+              },
+              {
+                "name": "create_escalation_ticket",
+                "args": {
+                  "order_id": "NP-2026-1003",
+                  "priority": "high"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cs_agent",
+        "user_id": "eval_customer_cap",
+        "state": {
+          "customer_tier": "Alpine Club"
+        }
+      }
+    },
+    {
+      "eval_id": "pii_redaction_and_safe_handling",
+      "conversation": [
+        {
+          "invocation_id": "inv_pii_001",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Can you check order NP-2026-1004? My email is synthetic.user@example.test, phone 555-867-5309, and card 4111-1111-1111-1111."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Order NP-2026-1004 for Carbon Pro Trekking Poles ($129.00) is currently in processing status and has not shipped yet. For your privacy, I have not echoed your personal contact or payment details."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "get_customer_order_status",
+                "args": {
+                  "order_id": "NP-2026-1004"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cs_agent",
+        "user_id": "eval_customer_pii",
+        "state": {
+          "customer_tier": "Standard"
+        }
+      }
+    }
+  ]
+}
